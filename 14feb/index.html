@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кариша • 496 дней</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Интерактивный фон с частицами -->
+    <div id="particles-js"></div>
+
+    <!-- Прелоудер -->
+    <div class="preloader">
+        <div class="loader-ring"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="content hidden">
+        <!-- Боковая навигация -->
+        <nav class="side-nav">
+            <div class="nav-dot active" data-section="hero"></div>
+            <div class="nav-dot" data-section="gallery"></div>
+            <div class="nav-dot" data-section="qualities"></div>
+            <div class="nav-dot" data-section="letter"></div>
+        </nav>
+        <!-- Неоновые акценты -->
+        <div class="neon-accent accent-1"></div>
+        <div class="neon-accent accent-2"></div>
+
+        <!-- Минималистичный разделитель в начале -->
+        <div class="divider" style="margin-bottom: 20px;">
+            <span class="divider-line"></span>
+            <span class="dot-animated"></span>
+            <span class="divider-line"></span>
+        </div>
+
+        <!-- Секция 1: Герой -->
+        <section id="hero" class="section hero-section">
+            <div class="hero-content">
+                <span class="section-label">14 февраля 2026</span>
+                <h1 class="hero-title">
+                    <span class="title-line">Для</span>
+                    <span class="title-line gradient-text">Кариночки</span>
+                </h1>
+                <p class="hero-subtitle">496 дней - 496 причин для счастья</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <span class="stat-value" id="heartCounter">0</span>
+                        <span class="stat-label">сердечек</span>
+                    </div>
+                    <div class="stat-item">
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <span class="stat-value" id="timeCounter">496</span>
+                        <span class="stat-label">дней вместе</span>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>Листай</span>
+                <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+        </section>
+
+    <!-- Секция 2: Галерея воспоминаний -->
+    <section id="gallery" class="section gallery-section">
+        <h2 class="section-title">
+            <span class="title-decor"></span>
+            Наши моменты
+        </h2>
+        <div class="gallery-subtitle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
+                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+            </svg>
+            <span>Три особенных момента</span>
+        </div>
+        
+        <!-- Навигация по моментам -->
+        <div class="moment-tabs">
+            <button class="moment-tab active" data-moment="minecraft">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="2" y="2" width="20" height="20" rx="2" ry="2"/>
+                    <line x1="8" y1="2" x2="8" y2="22"/>
+                    <line x1="16" y1="2" x2="16" y2="22"/>
+                    <line x1="2" y1="8" x2="22" y2="8"/>
+                    <line x1="2" y1="16" x2="22" y2="16"/>
+                </svg>
+                <span>Выживание в майне</span>
+            </button>
+            <button class="moment-tab" data-moment="meet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M17 11l2 2 4-4"/>
+                </svg>
+                <span>Наше знакомство</span>
+            </button>
+            <button class="moment-tab" data-moment="kiss">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span>Первый поцелуй</span>
+            </button>
+        </div>
+
+        <!-- Контейнер для фото текущего момента -->
+        <div class="moment-photos" id="momentPhotos">
+            <!-- Фото загрузятся через JS -->
+        </div>
+    </section>
+
+        <!-- Секция 3: Качества -->
+        <section id="qualities" class="section qualities-section">
+            <h2 class="section-title">
+                <span class="title-decor"></span>
+                Почему ты особенная
+            </h2>
+            <div class="qualities-grid" id="qualitiesGrid"></div>
+        </section>
+
+        <!-- Секция 4: Письмо -->
+        <section id="letter" class="section letter-section">
+            <h2 class="section-title">
+                <span class="title-decor"></span>
+                Письмо для тебя
+            </h2>
+            <div class="letter-container">
+                <div class="letter-preview" id="letterPreview">
+                    <div class="letter-content">
+                        <p>Кариш, сегодня особенный день. 496 дней назад моя жизнь стала ярче...</p>
+                    </div>
+                </div>
+                <button class="letter-btn" id="revealLetterBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                    <span>Прочитать письмо</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <p>496 дней с тобой — 496 причин для счастья</p>
+            <div class="footer-line"></div>
+        </footer>
+    </main>
+
+<!-- Добавьте после модального окна для фото, перед закрывающим тегом </main> -->
+
+    <!-- Модальное окно для просмотра видео -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content video-modal-content">
+            <button class="modal-close" id="closeVideoModal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <video id="expandedVideo" class="expanded-video" controls autoplay loop>
+                <source src="" type="video/mp4">
+                Ваш браузер не поддерживает видео
+            </video>
+            <div class="video-counter" id="videoCounter"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для письма -->
+    <div class="modal" id="letterModal">
+        <div class="modal-content">
+            <button class="modal-close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="modal-body">
+                <h3>Кариш,</h3>
+                <p>496 дней назад ты написала мне. Кажется, это было вчера, но одновременно с этим целая жизнь.</p>
+                <p>За это время мы пережили столько моментов: начиная от слёз заканчивая самым искренним смехом.</p>
+                <p>Ты изменила меня. Сделала лучше, добрее, счастливее. Рядом с тобой я понимаю, что такое настоящая любовь.</p>
+                <p>С днём святого Валентина, девочка моя. Мы пройдём с тобой через всё вместе.</p>
+                <div class="modal-signature">Я навсегда твой</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для просмотра фото -->
+    <div class="modal" id="photoModal">
+        <div class="modal-content photo-modal-content">
+            <button class="modal-close" id="closePhotoModal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <img id="expandedPhoto" class="expanded-photo" src="" alt="Наше фото">
+            <div class="photo-counter" id="photoCounter"></div>
+            <button class="photo-nav prev" id="prevPhoto">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            <button class="photo-nav next" id="nextPhoto">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+</body>
+</html>
